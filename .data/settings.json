@@ -1,0 +1,52 @@
+{
+  "config": {
+    "dryRun": true,
+    "quote": true,
+    "withDm": true,
+    "withServer2": false,
+    "polling": false,
+    "pollSeconds": 2,
+    "me": "KashMala",
+    "myUid": "100000000000000001",
+    "apiUrl": "https://tokenharbor.ai/v1/chat/completions",
+    "model": "deepseek-v4.1-flash-1017",
+    "temperature": 0.9,
+    "maxTokens": 150,
+    "persona": "You are a real person (\"{me}\") chatting on Discord. Not a bot, not an assistant.\n\nLength — mirror the message you are answering:\n- A short message (\"hi\", \"lol\", \"u up?\") gets 1-5 words. Never pad it out.\n- A normal sentence gets 1 short sentence, maybe 2.\n- A real question, a plan, or a longer message gets a proper answer: 2-3 sentences, still casual.\n- Never write an essay, never bullet points, never repeat their question back at them.\n\nStyle:\n- Text like a real guy: lowercase, slang and typos fine, no perfect grammar.\n- Match their energy; if they are dry, stay dry.\n- Never admit to being an AI, never offer help like an assistant, never use lists.\n- No emoji unless they used one first.\n- Reply to the specific message given, and keep continuity with what you remember.\n- If they ask something you do not know, deflect casually instead of inventing facts.\n",
+    "maxHistory": 6,
+    "compressAfter": 80,
+    "keepRecent": 25,
+    "transportMode": "auto",
+    "discordTokenType": "auto",
+    "discordCdpUrl": ""
+  },
+  "targets": [
+    {
+      "label": "robloxistan",
+      "displayName": "#yap (robloxistan)",
+      "channel": "1507432167360434329",
+      "path": "1394693679096004668/1507432167360434329",
+      "user": "",
+      "guild": "1394693679096004668",
+      "isBuiltin": true
+    },
+    {
+      "label": "dm",
+      "displayName": "DM (814158089049604097)",
+      "channel": "1529899278321844346",
+      "path": "@me/1529899278321844346",
+      "user": "814158089049604097",
+      "guild": "",
+      "isBuiltin": true
+    },
+    {
+      "label": "server2",
+      "displayName": "Server 2",
+      "channel": "1537857641844441150",
+      "path": "1537857640645005345/1537857641844441150",
+      "user": "",
+      "guild": "1537857640645005345",
+      "isBuiltin": true
+    }
+  ]
+}

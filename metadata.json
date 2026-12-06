@@ -1,0 +1,6 @@
+{
+  "name": "DC-AI",
+  "description": "Discord AI responder with persistent channel memory, quoted replies, and TokenHarbor LLM integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
