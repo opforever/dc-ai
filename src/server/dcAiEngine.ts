@@ -7,6 +7,45 @@ import {
   type DiscordTransportKind,
 } from './discordTransport.js';
 
+export function parseDotEnv(content: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eqIdx = line.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = line.slice(0, eqIdx).replace(/^export\s+/, '').trim();
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue;
+    let val = line.slice(eqIdx + 1).trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
+    out[key] = val;
+  }
+  return out;
+}
+
+function loadLocalDotEnv(): void {
+  if (process.argv.includes('--test')) return;
+  try {
+    const envPath = path.join(process.cwd(), '.env');
+    if (!fs.existsSync(envPath)) return;
+    const parsed = parseDotEnv(fs.readFileSync(envPath, 'utf-8'));
+    for (const [k, v] of Object.entries(parsed)) {
+      if (process.env[k] === undefined) {
+        process.env[k] = v;
+      }
+    }
+  } catch {
+    // Ignore unreadable .env
+  }
+}
+
+loadLocalDotEnv();
+
 export function normalizeChatCompletionsUrl(rawUrl?: string): string {
   const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
   if (!trimmed) return 'https://tokenharbor.ai/v1/chat/completions';

@@ -16,6 +16,7 @@ import {
   buildPrompt,
   DcAiEngine,
   normalizeChatCompletionsUrl,
+  parseDotEnv,
   sanitizeReply,
 } from '../src/server/dcAiEngine.js';
 import { createApp } from '../server.js';
@@ -679,4 +680,21 @@ test('pollTick marks empty trailing join/system messages checked after handling 
   assert.equal(tick2.length, 0);
   assert.equal(msgReads, 1);
 });
+
+test('parseDotEnv parses key/value pairs, strips quotes, and ignores comments', () => {
+  const parsed = parseDotEnv(`
+# Comment line
+TOKENHARBOR_API_KEY="thk_abc_123"
+DISCORD_TOKEN='user_tok_xyz'
+export DISCORD_TOKEN_TYPE=user
+EMPTY_VAL=
+`);
+  assert.deepEqual(parsed, {
+    TOKENHARBOR_API_KEY: 'thk_abc_123',
+    DISCORD_TOKEN: 'user_tok_xyz',
+    DISCORD_TOKEN_TYPE: 'user',
+    EMPTY_VAL: '',
+  });
+});
+
 
